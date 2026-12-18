@@ -1,0 +1,12 @@
+---
+import Paw from './Paw.astro';
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+---
+<a href="#inicio" class="flex items-center gap-2" aria-label="Más que Patas, inicio">
+  <Paw color="#e23b2e" class="size-9 -rotate-12" />
+  <span class="leading-none">
+    <span class={`block font-hand text-[28px] ${light ? 'text-white' : 'text-ink'}`}>Más que Patas</span>
+    <!-- <span class={`block text-[10px] font-bold uppercase tracking-[0.2em] ${light ? 'text-yellow' : 'text-maroon'}`}>Veterinaria · Grooming canino</span> -->
+  </span>
+</a>

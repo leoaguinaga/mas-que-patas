@@ -1,0 +1,16 @@
+---
+// Muestra la imagen si ya existe en /public; si no, un recuadro con lo que va ahí.
+// Los prompts de cada imagen están en IMAGENES.md.
+import fs from 'node:fs';
+import path from 'node:path';
+interface Props { src: string; alt: string; class?: string; label?: string; eager?: boolean }
+const { src, alt, class: cls = '', label, eager = false } = Astro.props;
+const exists = fs.existsSync(path.join(process.cwd(), 'public', src));
+---
+{exists ? (
+  <img src={src} alt={alt} class={`object-cover ${cls}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+) : (
+  <div class={`relative grid place-items-end bg-gradient-to-b from-sky to-[#7fb7d6] p-3 ${cls}`} role="img" aria-label={alt}>
+    <span class="rounded-full bg-black/50 px-3 py-1 text-[11px] font-semibold text-white">Imagen pendiente · {label ?? src}</span>
+  </div>
+)}

@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { services } from '../data/site';
+const bg: Record<string, string> = { cobalt: 'bg-cobalt text-white', red: 'bg-red text-white', yellow: 'bg-yellow text-ink' };
+---
+<section id="servicios" class="bg-sky/50 py-20 md:py-28">
+  <div class="container-x">
+    <p class="eyebrow">Lo que hacemos</p>
+    <h2 class="h2 mt-2 max-w-xl">Todo para que siga sano y bonito.</h2>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((s) => (
+        <article class="sketch bg-white p-6 transition hover:-translate-y-1">
+          <span class={`grid size-12 place-items-center rounded-full border-2 border-ink ${bg[s.color]}`}><Icon name={s.icon} class="size-6" /></span>
+          <h3 class="mt-5 text-xl font-extrabold">{s.title}</h3>
+          <p class="mt-2 text-ink/70">{s.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

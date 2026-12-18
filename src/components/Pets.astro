@@ -1,0 +1,19 @@
+---
+import Photo from './Photo.astro';
+import { pets } from '../data/site';
+---
+<section class="py-20 md:py-28">
+  <div class="container-x text-center">
+    <p class="eyebrow">Ellos ya nos conocen</p>
+    <h2 class="h2 mt-2">Los consentidos del barrio</h2>
+    <div class="mt-12 flex flex-wrap justify-center gap-5 md:gap-7">
+      {pets.map((p) => (
+        <figure class={`w-40 bg-white p-3 pb-2 shadow-[4px_4px_0_#1a1a1a] ring-2 ring-ink transition hover:rotate-0 hover:scale-105 md:w-48 ${p.rot}`}>
+          <Photo src={p.img} alt={`Foto de ${p.name}`} label={p.name} class="aspect-square w-full" />
+          <figcaption class="hand pt-2 text-3xl">{p.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="mt-8 text-xs text-ink/50">Ejemplo para la propuesta: se usan fotos reales de los clientes, con su permiso.</p>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+import Wordmark from './Wordmark.astro';
+import Icon from './Icon.astro';
+import { waLink } from '../data/site';
+const links = [['Horario', '#horario'], ['Servicios', '#servicios'], ['Grooming canino', '#grooming'], ['Precios', '#planes'], ['Ubicación', '#ubicacion']];
+---
+<header class="sticky top-0 z-40 border-b-2 border-ink bg-wall/95 backdrop-blur">
+  <nav class="container-x flex items-center justify-between gap-6 py-3">
+    <Wordmark />
+    <ul class="hidden items-center gap-7 font-semibold lg:flex">
+      {links.map(([l, h]) => <li><a href={h} class="hover:text-cobalt">{l}</a></li>)}
+    </ul>
+    <a href={waLink('Hola, quiero pedir una cita para mi mascota.')} target="_blank" rel="noopener" class="btn hidden border-2 border-ink bg-yellow shadow-[3px_3px_0_#1a1a1a] hover:-translate-y-0.5 md:inline-flex">
+      <Icon name="msg" class="size-4" /> Pedir cita
+    </a>
+    <details class="relative md:hidden">
+      <summary class="grid size-10 cursor-pointer list-none place-items-center rounded-full border-2 border-ink" aria-label="Abrir menú"><Icon name="menu" /></summary>
+      <ul class="sketch absolute right-0 mt-2 w-52 bg-white p-2 font-semibold">
+        {links.map(([l, h]) => <li><a href={h} class="block rounded-lg px-3 py-2 hover:bg-sky">{l}</a></li>)}
+      </ul>
+    </details>
+  </nav>
+</header>

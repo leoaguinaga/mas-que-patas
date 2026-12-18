@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+<section id="ubicacion" class="py-20 md:py-28">
+  <div class="container-x grid items-center gap-10 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow">Cómo llegar</p>
+      <h2 class="h2 mt-2">Busca la puerta roja en Los Cerezos.</h2>
+      <ul class="mt-8 space-y-4 text-lg">
+        <li class="flex gap-3"><Icon name="pin" class="mt-1 size-5 shrink-0 text-red" />{site.address}</li>
+        <li class="flex gap-3"><Icon name="phone" class="mt-1 size-5 shrink-0 text-red" /><a href={site.phoneHref} class="font-bold hover:text-cobalt">{site.phone}</a></li>
+      </ul>
+    </div>
+    <div class="flex flex-col gap-5">
+      <iframe src={site.mapsEmbed} title={`Mapa de ${site.name}`} class="sketch h-80 w-full grow lg:min-h-[380px]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a href={site.mapsUrl} target="_blank" rel="noopener" class="btn border-2 border-ink bg-red text-white shadow-[4px_4px_0_#1a1a1a]">Abrir en Google Maps <Icon name="arrow" class="size-4" /></a>
+    </div>
+  </div>
+</section>

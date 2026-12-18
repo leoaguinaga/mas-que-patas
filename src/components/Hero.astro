@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import Paw from './Paw.astro';
+import Photo from './Photo.astro';
+import { site, waLink } from '../data/site';
+const paws = [
+  ['#1f4fd8', 'left-[6%] top-[12%] -rotate-12'], ['#f4c20d', 'left-[42%] top-[6%] rotate-12'],
+  ['#e23b2e', 'right-[8%] top-[18%] -rotate-6'], ['#1f4fd8', 'right-[30%] bottom-[10%] rotate-45'],
+  ['#f4c20d', 'left-[18%] bottom-[8%] -rotate-45'],
+];
+---
+<section id="inicio" class="relative overflow-hidden">
+  {paws.map(([c, pos]) => <div class={`pointer-events-none absolute ${pos} opacity-90`}><Paw color={c} class="size-10 md:size-12" /></div>)}
+  <div class="container-x relative grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[1.15fr_1fr]">
+    <div>
+      <p class="eyebrow">Veterinaria de barrio en Chiclayo</p>
+      <h1 class="mt-3 text-5xl font-extrabold leading-[0.95] tracking-tight md:text-7xl">
+        Tu mascota es <span class="hand relative inline-block font-normal text-cobalt">más que patas<svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 14" fill="none" aria-hidden="true"><path d="M3 10c60-8 140-10 294-4" stroke="#f4c20d" stroke-width="6" stroke-linecap="round"/></svg></span>.
+      </h1>
+      <p class="mt-6 max-w-lg text-lg text-ink/75">Consultas, vacunas y grooming canino en Los Cerezos, con el cariño de siempre. Revisa el horario y escríbenos antes de venir.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={waLink('Hola, quiero pedir una cita para mi mascota.')} target="_blank" rel="noopener" class="btn border-2 border-ink bg-cobalt text-white shadow-[4px_4px_0_#1a1a1a] hover:-translate-y-0.5">
+          <Icon name="msg" /> Pedir cita por WhatsApp
+        </a>
+        <a href="#horario" class="btn border-2 border-ink bg-white hover:bg-sky"><Icon name="clock" /> ¿Está abierto ahora?</a>
+      </div>
+      <p class="mt-7 flex items-center gap-2 text-sm text-ink/70">
+        <span class="flex text-yellow">{[1,2,3,4,5].map(() => <Icon name="star" class="size-4" />)}</span>
+        <strong class="text-ink">{site.rating}</strong> en Google · {site.reviews} reseñas de vecinos
+      </p>
+    </div>
+    <div class="relative mx-auto w-full max-w-md">
+      <figure class="sketch relative rotate-2 bg-white p-3 pb-4">
+        <div class="absolute -top-5 left-1/2 z-10 h-8 w-28 -translate-x-1/2 -rotate-3 bg-yellow/80"></div>
+        <Photo src="/images/hero.webp" alt="Perro y gato felices sentados frente a una pared con huellas de colores" label="hero" eager={true} class="aspect-square w-full rounded-xl" />
+        <figcaption class="hand pt-3 text-center text-3xl text-maroon">¡Bienvenidos!</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

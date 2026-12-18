@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import Paw from './Paw.astro';
+import { waLink } from '../data/site';
+---
+<section class="relative overflow-hidden border-y-2 border-ink bg-cobalt text-white">
+  <div class="pointer-events-none absolute -left-4 top-6 rotate-12 opacity-80"><Paw color="#f4c20d" class="size-20" /></div>
+  <div class="pointer-events-none absolute bottom-4 right-6 -rotate-12 opacity-80"><Paw color="#e23b2e" class="size-16" /></div>
+  <div class="container-x relative py-20 text-center">
+    <p class="hand text-3xl text-yellow">¿Le toca su baño o su vacuna?</p>
+    <h2 class="mx-auto mt-2 max-w-2xl text-4xl font-extrabold leading-tight md:text-5xl">Escríbenos y separa su turno hoy.</h2>
+    <a href={waLink('Hola, quiero separar un turno para mi mascota.')} target="_blank" rel="noopener" class="btn mt-8 border-2 border-ink bg-yellow px-8 py-4 text-lg text-ink shadow-[5px_5px_0_#1a1a1a] hover:-translate-y-0.5">
+      <Icon name="msg" /> Pedir cita por WhatsApp
+    </a>
+  </div>
+</section>

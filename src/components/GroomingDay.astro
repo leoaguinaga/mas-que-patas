@@ -1,0 +1,26 @@
+---
+import Photo from './Photo.astro';
+import Paw from './Paw.astro';
+import { groomingDay } from '../data/site';
+const colors = ['#1f4fd8', '#f4c20d', '#e23b2e', '#1f4fd8', '#f4c20d'];
+---
+<section id="grooming" class="py-20 md:py-28">
+  <div class="container-x grid items-center gap-12 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow">Paso a paso</p>
+      <h2 class="h2 mt-2">Así es un día de grooming canino</h2>
+      <ol class="mt-10 space-y-6">
+        {groomingDay.map((s, i) => (
+          <li class="flex gap-4">
+            <Paw color={colors[i]} class="size-9 shrink-0" />
+            <div>
+              <p class="text-lg font-extrabold">{s.time}</p>
+              <p class="text-ink/70">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <Photo src="/images/grooming-bano.webp" alt="Perro recibiendo un baño con espuma" label="grooming-bano" class="sketch aspect-[4/5] w-full -rotate-1" />
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import ScheduleTimeline from './ScheduleTimeline.tsx';
+import { hours } from '../data/site';
+---
+<section id="horario" class="border-y-2 border-ink bg-yellow py-16 md:py-20">
+  <div class="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.6fr]">
+    <div>
+      <p class="hand text-2xl text-maroon">Antes de salir de casa</p>
+      <h2 class="h2 mt-2">¿Está abierto ahora?</h2>
+      <ul class="mt-6 space-y-2 font-semibold">
+        {hours.lines.map((l) => <li><span class="text-maroon">{l.days}:</span> {l.time}</li>)}
+      </ul>
+    </div>
+    <ScheduleTimeline client:load shifts={hours.shifts} />
+  </div>
+</section>

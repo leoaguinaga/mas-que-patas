@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { reviews, site } from '../data/site';
+---
+<section class="bg-sky/50 py-20 md:py-28">
+  <div class="container-x">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow">Lo que dicen los vecinos</p>
+        <h2 class="h2 mt-2">{site.rating} estrellas en Google</h2>
+      </div>
+      <a href={site.mapsUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-bold hover:text-cobalt">Ver las {site.reviews} reseñas <Icon name="arrow" class="size-4" /></a>
+    </div>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {reviews.map((r, i) => (
+        <blockquote class={`sketch bg-white p-6 ${i === 1 ? 'md:rotate-1' : i === 2 ? 'md:-rotate-1' : ''}`}>
+          <span class="flex text-yellow">{[1,2,3,4,5].map(() => <Icon name="star" class="size-4" />)}</span>
+          <p class="mt-3 text-lg">“{r.text}”</p>
+          <footer class="mt-4 text-sm font-semibold text-ink/50">{r.author}</footer>
+        </blockquote>
+      ))}
+    </div>
+    <p class="mt-6 text-xs text-ink/50">Textos de ejemplo para la propuesta. Se reemplazan por reseñas reales elegidas con la veterinaria.</p>
+  </div>
+</section>

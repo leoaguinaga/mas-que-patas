@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+import { site, waLink } from '../data/site';
+---
+<div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-2 border-t-2 border-ink bg-wall/95 p-3 backdrop-blur md:hidden">
+  <a href={waLink('Hola, quiero pedir una cita para mi mascota.')} target="_blank" rel="noopener" class="btn border-2 border-ink bg-cobalt py-2.5 text-white"><Icon name="msg" class="size-4" /> WhatsApp</a>
+  <a href={site.phoneHref} class="btn border-2 border-ink bg-white py-2.5"><Icon name="phone" class="size-4" /> Llamar</a>
+</div>
