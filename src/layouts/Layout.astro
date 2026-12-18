@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import { site } from '../data/site';
 interface Props { title?: string; description?: string }
 const {
@@ -24,5 +25,6 @@ const {
   </head>
   <body class="pb-20 md:pb-0">
     <slot />
+    <Analytics />
   </body>
 </html>
